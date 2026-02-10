@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope - A Sobrevivência do Planeta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        bronze: {
+                            50: '#fdf8f3',
+                            100: '#f9eed9',
+                            200: '#f3dbb3',
+                            300: '#e8bd7d',
+                            400: '#dc9e4d',
+                            500: '#cd7f32',
+                            600: '#b8681f',
+                            700: '#95531a',
+                            800: '#7a451c',
+                            900: '#653a1b',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f5f4 0%, #e7e5e4 100%);
+            min-height: 100vh;
+        }
+
+        .wave-divider {
+            position: relative;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, transparent 0%, #0c4a6e 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+        }
+
+        .ocean-gradient {
+            background: linear-gradient(180deg, #0c4a6e 0%, #075985 50%, #0369a1 100%);
+        }
+
+        .turtle-icon {
+            width: 60px;
+            height: 60px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+
+        .accordion-content.active {
+            max-height: 2000px;
+            padding: 1.5rem;
+        }
+
+        .accordion-button {
+            transition: all 0.3s ease;
+        }
+
+        .accordion-button:hover {
+            background-color: #f9eed9;
+        }
+
+        .accordion-button.active {
+            background-color: #e8bd7d;
+            color: #1c1917;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e7e5e4;
+            border-radius: 999px;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #cd7f32 0%, #e8bd7d 100%);
+            transition: width 0.3s ease;
+        }
+
+        .question-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .question-card.correct {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+        }
+
+        .question-card.incorrect {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #cd7f32 0%, #e8bd7d 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(205, 127, 50, 0.3);
+        }
+
+        .tab-button {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #cd7f32 0%, #e8bd7d 100%);
+            border-radius: 999px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .commitment-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .commitment-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(205, 127, 50, 0.2);
+        }
+
+        .turtle-shape {
+            clip-path: ellipse(45% 40% at 50% 50%);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .badge-bronze {
+            background: linear-gradient(135deg, #f9eed9 0%, #e8bd7d 100%);
+            color: #653a1b;
+        }
+
+        .badge-silver {
+            background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+            color: #334155;
+        }
+
+        .badge-gold {
+            background: linear-gradient(135deg, #fef3c7 0%, #fbbf24 100%);
+            color: #78350f;
+        }
+
+        .feedback-box {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        .feedback-correct {
+            background-color: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #16a34a;
+        }
+
+        .feedback-incorrect {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #dc2626;
+        }
+
+        .tooltip {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dashed #cd7f32;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 0.75rem;
+            background: #292524;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            z-index: 100;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="ocean-gradient text-white py-12">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-4 mb-4">
+                <svg class="turtle-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="50" cy="55" rx="35" ry="30" fill="#f9eed9"/>
+                    <circle cx="30" cy="50" r="8" fill="#cd7f32"/>
+                    <circle cx="70" cy="50" r="8" fill="#cd7f32"/>
+                    <circle cx="50" cy="35" r="6" fill="#cd7f32"/>
+                    <circle cx="35" cy="65" r="6" fill="#cd7f32"/>
+                    <circle cx="65" cy="65" r="6" fill="#cd7f32"/>
+                    <circle cx="40" cy="35" r="15" fill="#0c4a6e"/>
+                    <circle cx="60" cy="35" r="15" fill="#0c4a6e"/>
+                    <circle cx="42" cy="32" r="3" fill="white"/>
+                    <circle cx="58" cy="32" r="3" fill="white"/>
+                    <path d="M 45 45 Q 50 48 55 45" stroke="#1c1917" stroke-width="2" fill="none"/>
+                </svg>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-serif font-bold text-center mb-3">Hope</h1>
+            <p class="text-xl text-center text-blue-100 font-serif italic">A Sobrevivência do Planeta</p>
+            <p class="text-center mt-4 text-blue-200 max-w-2xl mx-auto">
+                Uma jornada de descoberta sobre como as nossas ações afetam os oceanos e todos os seres vivos
+            </p>
+        </div>
+    </header>
+
+    <div class="wave-divider"></div>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        <!-- Navigation Tabs -->
+        <nav class="bg-white rounded-xl shadow-lg p-2 mb-8 flex flex-wrap gap-2">
+            <button onclick="showSection('video')" class="tab-button active flex-1 min-w-[120px] px-4 py-3 rounded-lg font-semibold text-stone-700" data-tab="video">
+                🎬 Filme
+            </button>
+            <button onclick="showSection('reflexao')" class="tab-button flex-1 min-w-[120px] px-4 py-3 rounded-lg font-semibold text-stone-700" data-tab="reflexao">
+                💭 Reflexão
+            </button>
+            <button onclick="showSection('atividades')" class="tab-button flex-1 min-w-[120px] px-4 py-3 rounded-lg font-semibold text-stone-700" data-tab="atividades">
+                🎯 Atividades
+            </button>
+            <button onclick="showSection('quiz')" class="tab-button flex-1 min-w-[120px] px-4 py-3 rounded-lg font-semibold text-stone-700" data-tab="quiz">
+                ❓ Quiz
+            </button>
+            <button onclick="showSection('compromisso')" class="tab-button flex-1 min-w-[120px] px-4 py-3 rounded-lg font-semibold text-stone-700" data-tab="compromisso">
+                🌊 Compromisso
+            </button>
+        </nav>
+
+        <!-- Video Section -->
+        <section id="video-section" class="section-content fade-in">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-serif font-bold text-stone-800 mb-4">🎬 Conhece a Aqua</h2>
+                <p class="text-stone-600 mb-6 leading-relaxed">
+                    Aqua é uma tartaruga bebé muito especial. Ela acabou de nascer, mas já enfrenta grandes desafios. 
+                    Vê o filme com atenção e descobre a história dela!
+                </p>
+                
+                <div class="video-container mb-6">
+                    <video controls class="w-full" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%230c4a6e'/%3E%3Ctext x='400' y='225' font-family='Inter' font-size='24' fill='white' text-anchor='middle'%3EClique para reproduzir%3C/text%3E%3C/svg%3E">
+                        <source src="./video.mp4" type="video/mp4">
+                        O teu navegador não suporta a reprodução de vídeo.
+                    </video>
+                </div>
+
+                <div class="bg-bronze-50 rounded-lg p-4 border-l-4 border-bronze-500">
+                    <h3 class="font-bold text-stone-800 mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-bronze-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Sinopse
+                    </h3>
+                    <p class="text-stone-700 leading-relaxed">
+                        Aqua é uma pequena tartaruga marinha que acaba de quebrar a casca. No entanto, o seu início de vida é 
+                        marcado por um desafio adicional: nasceu com uma barbatana mais pequena que a outra. Num mundo onde a 
+                        sobrevivência depende da agilidade, Aqua enfrenta uma odisseia perigosa desde a areia da praia até às 
+                        profundezas do mar.
+                    </p>
+                    <p class="text-stone-700 leading-relaxed mt-3">
+                        O filme é um retrato da <span class="tooltip font-semibold text-bronze-700" data-tooltip="Capacidade de se adaptar e recuperar de dificuldades">resiliência</span> 
+                        da natureza frente à <span class="tooltip font-semibold text-bronze-700" data-tooltip="As contrariedades que desafiam a adaptação do indivíduo e moldam o caráter e força interior">adversidade</span> natural e, tragicamente, à <span class="tooltip font-semibold text-bronze-700" data-tooltip="Designa falta de cuidado ou de aplicação numa determinada situação, tarefa ou ocorrência">negligência</span> humana. Através do olhar de Aqua, 
+                        testemunhamos como a esperança é o motor que a faz ignorar a dor para alcançar o seu destino.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflexão Section -->
+        <section id="reflexao-section" class="section-content hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-serif font-bold text-stone-800 mb-6">💭 Vamos Refletir</h2>
+                
+                <!-- Accordion Items -->
+                <div class="space-y-4">
+                    <!-- Sustentabilidade -->
+                    <div class="border-2 border-stone-200 rounded-lg overflow-hidden">
+                        <button onclick="toggleAccordion('acc1')" class="accordion-button w-full text-left px-6 py-4 bg-stone-50 flex items-center justify-between">
+                            <span class="font-bold text-lg text-stone-800">🌍 O que é a Sustentabilidade?</span>
+                            <svg class="w-6 h-6 transition-transform" id="acc1-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="acc1" class="accordion-content bg-white">
+                            <p class="text-stone-700 leading-relaxed mb-3">
+                                A <strong>sustentabilidade</strong> é a capacidade de satisfazer as necessidades do presente sem 
+                                comprometer as gerações futuras. É como pensar: "O que eu faço hoje vai afetar o mundo de amanhã?"
+                            </p>
+                            <div class="bg-blue-50 rounded-lg p-4 mb-3">
+                                <p class="text-stone-700 font-semibold mb-2">🤔 Pensa nisso:</p>
+                                <p class="text-stone-600">
+                                    Cada pequena ação tua — desde a escolha de um produto até ao descarte de uma embalagem — 
+                                    pode influenciar todo o planeta!
+                                </p>
+                            </div>
+                            <p class="text-stone-700 leading-relaxed">
+                                O <strong>consumo desenfreado</strong> (comprar e usar coisas sem pensar) é a raiz da crise atual. 
+                                Quando usamos mais recursos do que a Terra consegue repor, criamos resíduos que o planeta não consegue processar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Oceanos -->
+                    <div class="border-2 border-stone-200 rounded-lg overflow-hidden">
+                        <button onclick="toggleAccordion('acc2')" class="accordion-button w-full text-left px-6 py-4 bg-stone-50 flex items-center justify-between">
+                            <span class="font-bold text-lg text-stone-800">🌊 Os Oceanos: O Motor Azul do Planeta</span>
+                            <svg class="w-6 h-6 transition-transform" id="acc2-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="acc2" class="accordion-content bg-white">
+                            <p class="text-stone-700 leading-relaxed mb-4">
+                                Os oceanos são os verdadeiros "pulmões" do planeta! Eles são essenciais para a nossa sobrevivência:
+                            </p>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4">
+                                    <div class="text-3xl mb-2">🌡️</div>
+                                    <h4 class="font-bold text-stone-800 mb-1">Regulam o Clima</h4>
+                                    <p class="text-sm text-stone-600">Absorvem calor e distribuem-no através das correntes marítimas</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4">
+                                    <div class="text-3xl mb-2">🫁</div>
+                                    <h4 class="font-bold text-stone-800 mb-1">Produzem Oxigénio</h4>
+                                    <p class="text-sm text-stone-600">O fitoplâncton produz mais de metade do oxigénio que respiramos</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-4">
+                                    <div class="text-3xl mb-2">🐠</div>
+                                    <h4 class="font-bold text-stone-800 mb-1">Sustentam a Vida</h4>
+                                    <p class="text-sm text-stone-600">Oferecem habitat para milhões de espécies</p>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-amber-50 rounded-lg p-4 border-l-4 border-amber-500">
+                                <p class="text-stone-700 font-semibold">
+                                    ⚠️ Preservar os oceanos não é apenas ajudar os animais — é garantir a nossa própria sobrevivência!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biodiversidade -->
+                    <div class="border-2 border-stone-200 rounded-lg overflow-hidden">
+                        <button onclick="toggleAccordion('acc3')" class="accordion-button w-full text-left px-6 py-4 bg-stone-50 flex items-center justify-between">
+                            <span class="font-bold text-lg text-stone-800">🦋 A Biodiversidade: Biblioteca da Vida</span>
+                            <svg class="w-6 h-6 transition-transform" id="acc3-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="acc3" class="accordion-content bg-white">
+                            <p class="text-stone-700 leading-relaxed mb-3">
+                                A <strong>biodiversidade</strong> é toda a variedade de seres vivos no planeta — plantas, animais, 
+                                fungos, bactérias. É como uma enorme biblioteca onde cada espécie é um livro único e insubstituível.
+                            </p>
+                            <div class="bg-red-50 rounded-lg p-4 mb-3 border-l-4 border-red-500">
+                                <p class="text-stone-700">
+                                    📚 <strong>Cada espécie perdida é como arrancar um capítulo do manual de sobrevivência da humanidade.</strong>
+                                </p>
+                            </div>
+                            <p class="text-stone-700 leading-relaxed">
+                                Quando uma espécie desaparece, perdemos não só aquele animal ou planta, mas também todo o seu contributo 
+                                para o equilíbrio da natureza. É como remover uma peça de um puzzle — o desenho fica incompleto.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bem-Estar Animal -->
+                    <div class="border-2 border-stone-200 rounded-lg overflow-hidden">
+                        <button onclick="toggleAccordion('acc4')" class="accordion-button w-full text-left px-6 py-4 bg-stone-50 flex items-center justify-between">
+                            <span class="font-bold text-lg text-stone-800">❤️ Bem-Estar Animal e Senciência</span>
+                            <svg class="w-6 h-6 transition-transform" id="acc4-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="acc4" class="accordion-content bg-white">
+                            <p class="text-stone-700 leading-relaxed mb-4">
+                                <strong class="text-bronze-700">Senciência</strong> significa que os animais são seres capazes de 
+                                sentir dor, medo, alegria e prazer — tal como nós. Eles não são objetos!
+                            </p>
+                            <div class="bg-green-50 rounded-lg p-4 mb-3">
+                                <p class="font-bold text-stone-800 mb-2">As Cinco Liberdades dos Animais:</p>
+                                <ul class="space-y-2 text-stone-700">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-green-600 font-bold">✓</span>
+                                        <span>Livres de <strong>fome e sede</strong></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-green-600 font-bold">✓</span>
+                                        <span>Livres de <strong>desconforto</strong></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-green-600 font-bold">✓</span>
+                                        <span>Livres de <strong>dor, lesões e doenças</strong></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-green-600 font-bold">✓</span>
+                                        <span>Livres para <strong>expressar comportamento natural</strong></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-green-600 font-bold">✓</span>
+                                        <span>Livres de <strong>medo e stress</strong></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <p class="text-stone-700 leading-relaxed">
+                                A poluição por plásticos e a destruição de habitats são formas de maus-tratos indiretos, mas fatais, 
+                                que ferem a integridade da vida selvagem. Devemos agir como <strong>guardiões</strong>, não como tiranos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Ações Concretas -->
+                    <div class="border-2 border-stone-200 rounded-lg overflow-hidden">
+                        <button onclick="toggleAccordion('acc5')" class="accordion-button w-full text-left px-6 py-4 bg-stone-50 flex items-center justify-between">
+                            <span class="font-bold text-lg text-stone-800">⚡ O que Podemos Fazer?</span>
+                            <svg class="w-6 h-6 transition-transform" id="acc5-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="acc5" class="accordion-content bg-white">
+                            <p class="text-stone-700 leading-relaxed mb-4">
+                                Todos podemos contribuir para um planeta mais saudável! Aqui estão ações práticas e eficazes:
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gradient-to-br from-bronze-50 to-bronze-100 rounded-lg p-4 border-l-4 border-bronze-500">
+                                    <div class="text-2xl mb-2">♻️</div>
+                                    <h4 class="font-bold text-stone-800 mb-2">Reduzir Plásticos</h4>
+                                    <p class="text-sm text-stone-700">
+                                        Usar garrafas reutilizáveis, evitar palhinhas de plástico, levar sacos de pano às compras
+                                    </p>
+                                </div>
+                                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border-l-4 border-green-500">
+                                    <div class="text-2xl mb-2">🛒</div>
+                                    <h4 class="font-bold text-stone-800 mb-2">Consumir Conscientemente</h4>
+                                    <p class="text-sm text-stone-700">
+                                        Comprar apenas o necessário, escolher produtos sustentáveis, evitar desperdício
+                                    </p>
+                                </div>
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border-l-4 border-blue-500">
+                                    <div class="text-2xl mb-2">🏖️</div>
+                                    <h4 class="font-bold text-stone-800 mb-2">Proteger Habitats</h4>
+                                    <p class="text-sm text-stone-700">
+                                        Respeitar áreas marinhas protegidas, não deixar lixo nas praias, participar em limpezas
+                                    </p>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-4 border-l-4 border-purple-500">
+                                    <div class="text-2xl mb-2">📚</div>
+                                    <h4 class="font-bold text-stone-800 mb-2">Educar e Partilhar</h4>
+                                    <p class="text-sm text-stone-700">
+                                        Falar sobre estes temas com amigos e família, aprender mais sobre a natureza
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Atividades Section -->
+        <section id="atividades-section" class="section-content hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-serif font-bold text-stone-800 mb-6">🎯 Atividades Práticas</h2>
+                
+                <div class="space-y-6">
+                    <!-- Atividade 1 -->
+                    <div class="bg-gradient-to-r from-bronze-50 to-stone-50 rounded-lg p-6 border-2 border-bronze-200">
+                        <h3 class="text-xl font-bold text-stone-800 mb-3 flex items-center gap-2">
+                            <span class="text-2xl">🎭</span>
+                            Atividade 1: "A Barreira do Plástico"
+                        </h3>
+                        <div class="bg-white rounded-lg p-4 mb-3">
+                            <p class="font-semibold text-bronze-700 mb-2">🎯 Objetivo:</p>
+                            <p class="text-stone-700">
+                                Sentir na própria pele a dificuldade que um animal enfrenta ao encontrar poluição.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 mb-3">
+                            <p class="font-semibold text-bronze-700 mb-2">📝 Como fazer:</p>
+                            <ol class="list-decimal list-inside space-y-2 text-stone-700">
+                                <li>Espalhar resíduos limpos (redes, garrafas, sacos) num percurso na sala</li>
+                                <li>Cada aluno atravessa o espaço com uma mão atada (simulando a barbatana de Aqua)</li>
+                                <li>Refletir sobre a dificuldade sentida e imaginar como seria para um animal</li>
+                            </ol>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <p class="font-semibold text-stone-800 mb-2">💭 Questões para Reflexão:</p>
+                            <ul class="space-y-1 text-stone-700">
+                                <li>• Como te sentiste ao ter dificuldade em movimentar-te?</li>
+                                <li>• Imagina que és a Aqua. Como seria todos os dias assim?</li>
+                                <li>• O que poderias fazer para evitar que isto aconteça aos animais?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Atividade 2 -->
+                    <div class="bg-gradient-to-r from-green-50 to-stone-50 rounded-lg p-6 border-2 border-green-200">
+                        <h3 class="text-xl font-bold text-stone-800 mb-3 flex items-center gap-2">
+                            <span class="text-2xl">🗺️</span>
+                            Atividade 2: "O Ciclo do Lixo"
+                        </h3>
+                        <div class="bg-white rounded-lg p-4 mb-3">
+                            <p class="font-semibold text-green-700 mb-2">🎯 Objetivo:</p>
+                            <p class="text-stone-700">
+                                Compreender o impacto de diferentes destinos dos resíduos na biodiversidade marinha.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 mb-3">
+                            <p class="font-semibold text-green-700 mb-2">📝 Como fazer:</p>
+                            <ol class="list-decimal list-inside space-y-2 text-stone-700">
+                                <li>Em grupo, escolher um objeto comum (ex: garrafa PET)</li>
+                                <li>Desenhar o "ciclo de vida" se for reciclado</li>
+                                <li>Desenhar o "ciclo de vida" se for abandonado na natureza</li>
+                                <li>Comparar os dois caminhos e o impacto na vida marinha</li>
+                            </ol>
+                        </div>
+                        <div class="bg-amber-50 rounded-lg p-4">
+                            <p class="font-semibold text-stone-800 mb-2">🎨 Materiais Sugeridos:</p>
+                            <p class="text-stone-700">Cartolina, marcadores, imagens de animais marinhos, setas coloridas</p>
+                        </div>
+                    </div>
+
+                    <!-- Debate -->
+                    <div class="bg-gradient-to-r from-purple-50 to-stone-50 rounded-lg p-6 border-2 border-purple-200">
+                        <h3 class="text-xl font-bold text-stone-800 mb-3 flex items-center gap-2">
+                            <span class="text-2xl">💬</span>
+                            Guião de Debate: "Ética e Sustentabilidade"
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="font-bold text-purple-700 mb-2">Bloco 1: Sustentabilidade e Consumo</p>
+                                <p class="text-stone-700 mb-2">
+                                    <strong>Pergunta:</strong> "Aqua nasce num ambiente perigoso. Que perigos são naturais e quais são causados pelo Homem?"
+                                </p>
+                                <p class="text-stone-600 text-sm">
+                                    <strong>Tema:</strong> Se a nossa sociedade parasse de consumir plástico hoje, os oceanos recuperariam sozinhos? 
+                                    Explorem o conceito de capacidade de regeneração da Terra.
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="font-bold text-blue-700 mb-2">Bloco 2: Oceanos e Clima</p>
+                                <p class="text-stone-700 mb-2">
+                                    <strong>Pergunta:</strong> "Sabiam que o oceano é o 'termostato' da Terra? Como é que a poluição que afeta Aqua 
+                                    pode acabar por afetar o clima da nossa cidade?"
+                                </p>
+                                <p class="text-stone-600 text-sm">
+                                    <strong>Foco:</strong> Discutir a absorção de CO₂ e a regulação térmica feita pelas correntes marítimas.
+                                </p>
+                            </div>
+
+                            <div class="bg-white rounded-lg p-4">
+                                <p class="font-bold text-red-700 mb-2">Bloco 3: Ética e Direitos dos Animais</p>
+                                <p class="text-stone-700 mb-2">
+                                    <strong>Perguntas:</strong> "Aqua tem sentimentos? O que nos faz sentir empatia por ela?"
+                                </p>
+                                <p class="text-stone-600 text-sm mb-2">
+                                    <strong>Conceito:</strong> Introduzir o termo <em>Senciência</em>. Os animais não são objetos. 
+                                    Se têm direito à vida, que deveres temos nós de os proteger?
+                                </p>
+                                <p class="text-stone-700 italic bg-red-50 p-3 rounded">
+                                    <strong>Dilema:</strong> "É mais importante o conforto humano (ex: usar palhinhas de plástico) 
+                                    ou o bem-estar de uma espécie?"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="section-content hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-serif font-bold text-stone-800">❓ Testa os Teus Conhecimentos</h2>
+                    <div id="quiz-badge" class="badge badge-bronze hidden">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <span id="badge-text">0/10</span>
+                    </div>
+                </div>
+
+                <p class="text-stone-600 mb-6">
+                    Responde às perguntas para verificares o que aprendeste sobre a Aqua e a proteção dos oceanos!
+                </p>
+
+                <div id="quiz-container" class="space-y-6">
+                    <!-- Questions will be inserted here by JavaScript -->
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkQuiz()" class="btn-primary px-6 py-3 rounded-lg font-bold flex-1">
+                        Verificar Respostas
+                    </button>
+                    <button onclick="resetQuiz()" class="bg-stone-200 hover:bg-stone-300 px-6 py-3 rounded-lg font-bold text-stone-700">
+                        Recomeçar
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="mt-6 hidden"></div>
+            </div>
+        </section>
+
+        <!-- Compromisso Section -->
+        <section id="compromisso-section" class="section-content hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-serif font-bold text-stone-800 mb-4">🌊 O Compromisso de Hope</h2>
+                <p class="text-stone-600 mb-6 leading-relaxed">
+                    A jornada de Aqua ensina-nos que a natureza nunca desiste. Agora é a tua vez de fazer a diferença! 
+                    Escolhe uma ação concreta que vais incluir na tua rotina para proteger os oceanos e todos os seres vivos.
+                </p>
+
+                <div class="bg-gradient-to-r from-blue-50 to-bronze-50 rounded-lg p-6 mb-6 border-2 border-bronze-300">
+                    <h3 class="font-bold text-lg text-stone-800 mb-4">✍️ O Meu Compromisso</h3>
+                    <textarea 
+                        id="commitment-text" 
+                        placeholder="Escreve aqui a tua ação (ex: Vou usar uma garrafa reutilizável em vez de comprar garrafas de plástico)"
+                        class="w-full p-4 border-2 border-stone-300 rounded-lg focus:border-bronze-500 focus:outline-none min-h-[100px] text-stone-700"
+                        maxlength="200"
+                    ></textarea>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-sm text-stone-500" id="char-count">0/200 caracteres</span>
+                        <button onclick="saveCommitment()" class="btn-primary px-6 py-2 rounded-lg font-semibold">
+                            Guardar Compromisso
+                        </button>
+                    </div>
+                </div>
+
+                <div id="commitments-display" class="mb-6">
+                    <h3 class="font-bold text-lg text-stone-800 mb-4">🐢 Os Meus Compromissos</h3>
+                    <div id="commitments-list" class="grid md:grid-cols-2 gap-4">
+                        <!-- Commitments will be displayed here -->
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 rounded-lg p-6 border-l-4 border-amber-500">
+                    <h3 class="font-bold text-stone-800 mb-3 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        Ideias de Compromissos
+                    </h3>
+                    <ul class="space-y-2 text-stone-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-bronze-600">•</span>
+                            <span>Não usar sacos de plástico no lanche</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-bronze-600">•</span>
+                            <span>Levar sempre uma garrafa reutilizável</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-bronze-600">•</span>
+                            <span>Separar o lixo para reciclagem em casa</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-bronze-600">•</span>
+                            <span>Participar numa limpeza de praia ou parque</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-bronze-600">•</span>
+                            <span>Ensinar um amigo ou familiar sobre a proteção dos oceanos</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-bronze-600">•</span>
+                            <span>Recusar palhinhas de plástico</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="ocean-gradient text-white py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <p class="text-blue-100 mb-2">
+                "A natureza nunca desiste. Cabe-nos a nós garantir que o caminho dela não seja interrompido pelos nossos erros."
+            </p>
+            <p class="text-sm text-blue-200">
+                Teodósio Faria©2026 Aplicação Educativa para 2.º e 3.º Ciclo
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz Questions Database
+        const quizQuestions = [
+            {
+                id: 1,
+                type: 'multiple-choice',
+                question: 'Qual é a característica especial da Aqua, a tartaruga do filme?',
+                options: [
+                    'Tem uma carapaça colorida',
+                    'Tem uma barbatana mais pequena que a outra',
+                    'É a tartaruga mais rápida',
+                    'Nasceu durante o dia'
+                ],
+                correct: 1,
+                explanation: 'A Aqua nasceu com uma barbatana mais pequena que a outra, o que torna a sua jornada ainda mais desafiante!'
+            },
+            {
+                id: 2,
+                type: 'multiple-choice',
+                question: 'O que significa "sustentabilidade"?',
+                options: [
+                    'Comprar tudo o que queremos',
+                    'Satisfazer as necessidades do presente sem comprometer as gerações futuras',
+                    'Usar apenas produtos caros',
+                    'Viver sem tecnologia'
+                ],
+                correct: 1,
+                explanation: 'Sustentabilidade é pensar no futuro! É usar os recursos de forma responsável para que as próximas gerações também possam ter um planeta saudável.'
+            },
+            {
+                id: 3,
+                type: 'multiple-select',
+                question: 'Quais são funções importantes dos oceanos? (Podes escolher mais do que uma)',
+                options: [
+                    'Regular o clima da Terra',
+                    'Produzir oxigénio através do fitoplâncton',
+                    'Sustentar milhões de espécies',
+                    'Fazer chover apenas no verão'
+                ],
+                correct: [0, 1, 2],
+                explanation: 'Os oceanos são incríveis! Regulam o clima, produzem mais de metade do oxigénio que respiramos e são casa para milhões de espécies.'
+            },
+            {
+                id: 4,
+                type: 'dropdown',
+                question: 'A biodiversidade é como uma _____ da vida, onde cada espécie é única e insubstituível.',
+                options: ['escola', 'biblioteca', 'loja', 'fábrica'],
+                correct: 1,
+                explanation: 'A biodiversidade é como uma biblioteca! Cada espécie é um livro único com informações preciosas que não podemos perder.'
+            },
+            {
+                id: 5,
+                type: 'multiple-choice',
+                question: 'O que significa "senciência"?',
+                options: [
+                    'Capacidade de voar',
+                    'Capacidade de sentir dor, medo e prazer',
+                    'Capacidade de mudar de cor',
+                    'Capacidade de viver sem água'
+                ],
+                correct: 1,
+                explanation: 'Senciência significa que os animais podem sentir emoções e dor, tal como nós. Por isso devemos respeitá-los e protegê-los!'
+            },
+            {
+                id: 6,
+                type: 'multiple-select',
+                question: 'Quais destas ações ajudam a reduzir o plástico nos oceanos? (Escolhe todas as corretas)',
+                options: [
+                    'Usar garrafa reutilizável',
+                    'Comprar muitos brinquedos de plástico',
+                    'Levar sacos de pano às compras',
+                    'Recusar palhinhas de plástico'
+                ],
+                correct: [0, 2, 3],
+                explanation: 'Muito bem! Usar garrafas reutilizáveis, sacos de pano e recusar palhinhas de plástico são ótimas formas de ajudar os oceanos.'
+            },
+            {
+                id: 7,
+                type: 'multiple-choice',
+                question: 'Quando uma espécie desaparece, o que acontece?',
+                options: [
+                    'Nada de importante',
+                    'Outras espécies ficam mais fortes',
+                    'Perde-se um contributo importante para o equilíbrio da natureza',
+                    'Aparecem novas espécies imediatamente'
+                ],
+                correct: 2,
+                explanation: 'Cada espécie tem um papel importante no equilíbrio da natureza. Quando uma desaparece, é como remover uma peça de um puzzle!'
+            },
+            {
+                id: 8,
+                type: 'dropdown',
+                question: 'O oceano é chamado de _____ da Terra porque regula a temperatura do planeta.',
+                options: ['coração', 'termostato', 'motor', 'ventilador'],
+                correct: 1,
+                explanation: 'O oceano funciona como um termostato gigante, absorvendo e distribuindo calor pelo planeta através das correntes marítimas.'
+            },
+            {
+                id: 9,
+                type: 'multiple-choice',
+                question: 'Qual é o principal problema do consumo desenfreado?',
+                options: [
+                    'Gastar muito dinheiro',
+                    'Ultrapassar os limites regenerativos da Terra',
+                    'Ter muitas coisas em casa',
+                    'Ficar sem espaço no armário'
+                ],
+                correct: 1,
+                explanation: 'O consumo desenfreado faz com que usemos recursos mais rápido do que a Terra consegue repor, criando resíduos que o planeta não consegue processar.'
+            },
+            {
+                id: 10,
+                type: 'multiple-select',
+                question: 'Quais são as "Cinco Liberdades" dos animais? (Escolhe 3 corretas)',
+                options: [
+                    'Livres de fome e sede',
+                    'Livres para assistir TV',
+                    'Livres de dor e medo',
+                    'Livres para expressar comportamento natural'
+                ],
+                correct: [0, 2, 3],
+                explanation: 'As Cinco Liberdades garantem que os animais vivam com dignidade: livres de fome, sede, desconforto, dor, medo, e livres para se comportarem naturalmente.'
+            }
+        ];
+
+        // Initialize
+        let userAnswers = {};
+        let quizChecked = false;
+
+        // Character count for commitment
+        const commitmentText = document.getElementById('commitment-text');
+        const charCount = document.getElementById('char-count');
+
+        if (commitmentText) {
+            commitmentText.addEventListener('input', function() {
+                charCount.textContent = `${this.value.length}/200 caracteres`;
+            });
+        }
+
+        // Load commitments from localStorage
+        function loadCommitments() {
+            const commitments = JSON.parse(localStorage.getItem('hopeCommitments') || '[]');
+            const list = document.getElementById('commitments-list');
+            
+            if (commitments.length === 0) {
+                list.innerHTML = '<p class="text-stone-500 italic col-span-2">Ainda não tens compromissos guardados. Começa por criar um!</p>';
+            } else {
+                list.innerHTML = commitments.map((commitment, index) => `
+                    <div class="commitment-card">
+                        <div class="flex items-start gap-3">
+                            <div class="text-2xl">🐢</div>
+                            <div class="flex-1">
+                                <p class="text-stone-700">${commitment.text}</p>
+                                <p class="text-xs text-stone-500 mt-1">${commitment.date}</p>
+                            </div>
+                            <button onclick="deleteCommitment(${index})" class="text-red-500 hover:text-red-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function saveCommitment() {
+            const text = document.getElementById('commitment-text').value.trim();
+            
+            if (!text) {
+                alert('Por favor, escreve o teu compromisso antes de guardar!');
+                return;
+            }
+
+            const commitments = JSON.parse(localStorage.getItem('hopeCommitments') || '[]');
+            const newCommitment = {
+                text: text,
+                date: new Date().toLocaleDateString('pt-PT')
+            };
+            
+            commitments.push(newCommitment);
+            localStorage.setItem('hopeCommitments', JSON.stringify(commitments));
+            
+            document.getElementById('commitment-text').value = '';
+            charCount.textContent = '0/200 caracteres';
+            
+            loadCommitments();
+            
+            // Show success message
+            const successDiv = document.createElement('div');
+            successDiv.className = 'feedback-correct mt-4';
+            successDiv.innerHTML = '✅ Compromisso guardado com sucesso! Parabéns por te comprometeres a fazer a diferença!';
+            document.querySelector('#compromisso-section .bg-gradient-to-r').appendChild(successDiv);
+            setTimeout(() => successDiv.remove(), 3000);
+        }
+
+        function deleteCommitment(index) {
+            if (confirm('Tens a certeza de que queres eliminar este compromisso?')) {
+                const commitments = JSON.parse(localStorage.getItem('hopeCommitments') || '[]');
+                commitments.splice(index, 1);
+                localStorage.setItem('hopeCommitments', JSON.stringify(commitments));
+                loadCommitments();
+            }
+        }
+
+        // Section Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(`${sectionName}-section`).classList.remove('hidden');
+            
+            // Add active class to clicked tab
+            document.querySelector(`[data-tab="${sectionName}"]`).classList.add('active');
+            
+            // Update progress
+            updateProgress();
+            
+            // Special handling for specific sections
+            if (sectionName === 'quiz' && !quizChecked) {
+                renderQuiz();
+            } else if (sectionName === 'compromisso') {
+                loadCommitments();
+            }
+        }
+
+        // Accordion Toggle
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(`${id}-icon`);
+            const button = content.previousElementSibling;
+            
+            content.classList.toggle('active');
+            icon.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            button.classList.toggle('active');
+        }
+
+        // Quiz Functions
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map(q => {
+                let optionsHTML = '';
+                
+                if (q.type === 'multiple-choice') {
+                    optionsHTML = q.options.map((option, index) => `
+                        <label class="flex items-start gap-3 p-3 bg-stone-50 rounded-lg cursor-pointer hover:bg-bronze-50 transition-colors">
+                            <input type="radio" name="q${q.id}" value="${index}" class="mt-1" onchange="saveAnswer(${q.id}, ${index}, 'single')">
+                            <span class="text-stone-700">${option}</span>
+                        </label>
+                    `).join('');
+                } else if (q.type === 'multiple-select') {
+                    optionsHTML = q.options.map((option, index) => `
+                        <label class="flex items-start gap-3 p-3 bg-stone-50 rounded-lg cursor-pointer hover:bg-bronze-50 transition-colors">
+                            <input type="checkbox" name="q${q.id}" value="${index}" class="mt-1" onchange="saveAnswer(${q.id}, ${index}, 'multiple')">
+                            <span class="text-stone-700">${option}</span>
+                        </label>
+                    `).join('');
+                } else if (q.type === 'dropdown') {
+                    optionsHTML = `
+                        <select name="q${q.id}" class="w-full p-3 border-2 border-stone-300 rounded-lg focus:border-bronze-500 focus:outline-none" onchange="saveAnswer(${q.id}, this.value, 'dropdown')">
+                            <option value="">-- Escolhe a resposta --</option>
+                            ${q.options.map((option, index) => `<option value="${index}">${option}</option>`).join('')}
+                        </select>
+                    `;
+                }
+                
+                return `
+                    <div class="question-card bg-stone-50 rounded-lg p-6 border-2 border-stone-200" id="card-${q.id}">
+                        <div class="flex items-start gap-3 mb-4">
+                            <span class="bg-bronze-500 text-white font-bold px-3 py-1 rounded-full text-sm">${q.id}</span>
+                            <p class="text-stone-800 font-semibold flex-1">${q.question}</p>
+                        </div>
+                        ${q.type === 'multiple-select' ? '<p class="text-sm text-stone-600 italic mb-3">💡 Podes escolher mais do que uma opção!</p>' : ''}
+                        <div class="space-y-2">
+                            ${optionsHTML}
+                        </div>
+                        <div id="feedback-${q.id}" class="hidden"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function saveAnswer(questionId, value, type) {
+            if (type === 'multiple') {
+                if (!userAnswers[questionId]) {
+                    userAnswers[questionId] = [];
+                }
+                const checkbox = event.target;
+                if (checkbox.checked) {
+                    userAnswers[questionId].push(parseInt(value));
+                } else {
+                    userAnswers[questionId] = userAnswers[questionId].filter(v => v !== parseInt(value));
+                }
+            } else {
+                userAnswers[questionId] = parseInt(value);
+            }
+            
+            updateProgress();
+        }
+
+        function checkQuiz() {
+            let correct = 0;
+            
+            quizQuestions.forEach(q => {
+                const card = document.getElementById(`card-${q.id}`);
+                const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                const userAnswer = userAnswers[q.id];
+                
+                let isCorrect = false;
+                
+                if (q.type === 'multiple-select') {
+                    if (Array.isArray(userAnswer) && Array.isArray(q.correct)) {
+                        isCorrect = userAnswer.length === q.correct.length && 
+                                   userAnswer.every(a => q.correct.includes(a));
+                    }
+                } else {
+                    isCorrect = userAnswer === q.correct;
+                }
+                
+                if (isCorrect) {
+                    correct++;
+                    card.classList.add('correct');
+                    card.classList.remove('incorrect');
+                    feedbackDiv.className = 'feedback-correct';
+                    feedbackDiv.innerHTML = `✅ Correto! ${q.explanation}`;
+                } else {
+                    card.classList.add('incorrect');
+                    card.classList.remove('correct');
+                    feedbackDiv.className = 'feedback-incorrect';
+                    feedbackDiv.innerHTML = `❌ Não é bem assim. ${q.explanation}`;
+                }
+                
+                feedbackDiv.classList.remove('hidden');
+            });
+            
+            // Show result
+            const resultDiv = document.getElementById('quiz-result');
+            const percentage = (correct / quizQuestions.length) * 100;
+            let badge = '';
+            let badgeClass = '';
+            let message = '';
+            
+            if (percentage >= 90) {
+                badge = '🏆 Medalha de Ouro';
+                badgeClass = 'badge-gold';
+                message = 'Excelente! És um verdadeiro guardião dos oceanos!';
+            } else if (percentage >= 70) {
+                badge = '🥈 Medalha de Prata';
+                badgeClass = 'badge-silver';
+                message = 'Muito bem! Estás no caminho certo para proteger o planeta!';
+            } else {
+                badge = '🥉 Medalha de Bronze';
+                badgeClass = 'badge-bronze';
+                message = 'Bom trabalho! Continua a aprender sobre a proteção dos oceanos!';
+            }
+            
+            resultDiv.className = `bg-gradient-to-r from-${badgeClass === 'badge-gold' ? 'yellow' : badgeClass === 'badge-silver' ? 'gray' : 'bronze'}-50 to-stone-50 rounded-lg p-6 border-2 border-${badgeClass === 'badge-gold' ? 'yellow' : badgeClass === 'badge-silver' ? 'gray' : 'bronze'}-300`;
+            resultDiv.innerHTML = `
+                <div class="text-center">
+                    <div class="badge ${badgeClass} text-lg mb-4 inline-flex">
+                        ${badge}
+                    </div>
+                    <h3 class="text-2xl font-bold text-stone-800 mb-2">
+                        Conseguiste ${correct} em ${quizQuestions.length} respostas corretas!
+                    </h3>
+                    <p class="text-lg text-stone-700 mb-4">${message}</p>
+                    <div class="bg-white rounded-lg p-4 inline-block">
+                        <p class="text-4xl font-bold text-bronze-600">${percentage.toFixed(0)}%</p>
+                    </div>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // Update badge in header
+            const quizBadge = document.getElementById('quiz-badge');
+            const badgeText = document.getElementById('badge-text');
+            quizBadge.className = `badge ${badgeClass}`;
+            badgeText.textContent = `${correct}/${quizQuestions.length}`;
+            quizBadge.classList.remove('hidden');
+            
+            quizChecked = true;
+            
+            // Save to localStorage
+            localStorage.setItem('hopeQuizScore', JSON.stringify({
+                score: correct,
+                total: quizQuestions.length,
+                date: new Date().toLocaleDateString('pt-PT')
+            }));
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            quizChecked = false;
+            renderQuiz();
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-badge').classList.add('hidden');
+            
+            // Uncheck all inputs
+            document.querySelectorAll('#quiz-container input[type="radio"], #quiz-container input[type="checkbox"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            document.querySelectorAll('#quiz-container select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+            
+            updateProgress();
+        }
+
+        // Progress tracking
+        function updateProgress() {
+            const sections = ['video', 'reflexao', 'atividades', 'quiz', 'compromisso'];
+            const currentSection = sections.findIndex(s => !document.getElementById(`${s}-section`).classList.contains('hidden'));
+            const progress = ((currentSection + 1) / sections.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', function() {
+            showSection('video');
+            loadCommitments();
+            
+            // Load previous quiz score if exists
+            const savedScore = localStorage.getItem('hopeQuizScore');
+            if (savedScore) {
+                const score = JSON.parse(savedScore);
+                const quizBadge = document.getElementById('quiz-badge');
+                const badgeText = document.getElementById('badge-text');
+                
+                const percentage = (score.score / score.total) * 100;
+                let badgeClass = percentage >= 90 ? 'badge-gold' : percentage >= 70 ? 'badge-silver' : 'badge-bronze';
+                
+                quizBadge.className = `badge ${badgeClass}`;
+                badgeText.textContent = `${score.score}/${score.total}`;
+                quizBadge.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
